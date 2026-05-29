@@ -1,10 +1,10 @@
-import {cart,addToCart} from '../data/cart.js';
-import {products} from '../data/products.js';
-
+import { cart, addToCart } from '../data/cart.js';
+import { products } from '../data/products.js';
+import { formatCurrency } from './utils/money.js';
 let productsHTML = '';
 
 products.forEach((product) => {
-    productsHTML +=` 
+  productsHTML += ` 
     <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -17,14 +17,14 @@ products.forEach((product) => {
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-            src="images/ratings/rating-${product.rating.stars*10}.png">
+            src="images/ratings/rating-${product.rating.stars * 10}.png">
             <div class="product-rating-count link-primary">
               ${product.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            $${(product.priceCents/100).toFixed(2)}
+            $${formatCurrency(product.priceCents / 100)}
           </div>
 
           <div class="product-quantity-container">
@@ -57,32 +57,31 @@ products.forEach((product) => {
         </div>
     
     `;
-    
+
 
 });
 // console.log(productsHTML);
 
 document.querySelector('.js-products-grid').
-innerHTML=productsHTML;
+  innerHTML = productsHTML;
 
-    function updateCartQuantity(){
-let cartQuantity =0;
-      cart.forEach((cartItem) =>
-      {
-        cartQuantity+= cartItem.quantity;
-      }
-      );
-      document.querySelector('.js-cart-quantity').
-      innerHTML=cartQuantity;
+function updateCartQuantity() {
+  let cartQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  }
+  );
+  document.querySelector('.js-cart-quantity').
+    innerHTML = cartQuantity;
 
-    }
+}
 document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
     button.addEventListener('click', () => {
-      const productId=button.dataset.productId;
-    
+      const productId = button.dataset.productId;
+
       addToCart(productId);
       updateCartQuantity();
-      
+
     });
   });
