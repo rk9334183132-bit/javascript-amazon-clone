@@ -121,6 +121,6 @@ This project is developed for educational purposes only and is not affiliated wi
 
 ## Author
 
-**Vikash**
+**Rakesh**
 
 GitHub: https://github.com/rk9334183132-bit
